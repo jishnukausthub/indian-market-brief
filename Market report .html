@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Indian Market Evening Brief — Nov 27, 2026</title>
+  <style>
+    :root {
+      --bg-primary: #0a0d12;
+      --bg-surface: #121721;
+      --bg-surface-alt: #18202c;
+      --border-color: #263142;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #8492a6;
+      --accent-amber: #f59e0b;
+      --accent-teal: #14b8a6;
+      --accent-rose: #f43f5e;
+      --accent-indigo: #818cf8;
+      --accent-sky: #38bdf8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.58;
+      font-size: 15px;
+      padding: 20px 14px 64px;
+    }
+
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    a {
+      color: var(--accent-teal);
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(20, 184, 166, 0.55);
+    }
+
+    a:hover, a:focus {
+      color: var(--accent-amber);
+      border-bottom-color: var(--accent-amber);
+      outline: 2px solid var(--accent-amber);
+      outline-offset: 2px;
+    }
+
+    header.masthead {
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .masthead-kicker {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent-amber);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    h1.paper-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.7rem, 3.8vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .paper-tagline {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .edition-pill {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      text-align: right;
+    }
+
+    .bottom-line {
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.12) 0%, rgba(18, 23, 33, 0.95) 100%);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      border-left: 4px solid var(--accent-teal);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      font-size: 0.93rem;
+      color: var(--text-primary);
+    }
+
+    .bottom-line-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-teal);
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .strip-caption {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(152px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-tile {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--accent-sky);
+      border-radius: 8px;
+      padding: 11px 12px;
+    }
+
+    .kpi-tile.amber-top { border-top-color: var(--accent-amber); }
+    .kpi-tile.indigo-top { border-top-color: var(--accent-indigo); }
+
+    .tile-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .tile-val {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 3px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tile-chg { font-size: 0.78rem; font-weight: 600; }
+    .tile-sub { font-size: 0.69rem; color: var(--text-muted); margin-top: 3px; }
+
+    .up { color: var(--accent-teal); }
+    .down { color: var(--accent-rose); }
+    .neutral { color: var(--accent-amber); }
+
+    section { margin-bottom: 34px; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-title-group { display: flex; align-items: center; gap: 10px; }
+
+    .section-num {
+      background: var(--bg-surface-alt);
+      color: var(--accent-amber);
+      border: 1px solid var(--border-color);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    h2.section-title { font-size: 1.16rem; font-weight: 700; }
+
+    .as-of-tag {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: var(--bg-surface-alt);
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      vertical-align: middle;
+    }
+
+    .b-fact { background: rgba(20, 184, 166, 0.16); color: #2dd4bf; }
+    .b-est { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+    .b-view { background: rgba(129, 140, 248, 0.16); color: #a5b4fc; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .viz-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .viz-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-amber);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .viz-subtitle { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 12px; }
+
+    svg { width: 100%; height: auto; display: block; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      margin-bottom: 16px;
+      background: var(--bg-surface);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-surface-alt);
+      color: var(--accent-amber);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .sector-watch-box {
+      background: linear-gradient(145deg, var(--bg-surface-alt) 0%, var(--bg-surface) 100%);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-amber);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-top: 14px;
+    }
+
+    .sector-watch-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-amber);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .sector-watch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .sw-item {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 11px 13px;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+    }
+
+    .cue-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .cue-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }
+
+    .cue-item strong {
+      display: block;
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .source-bar { margin-top: 12px; font-size: 0.78rem; color: var(--text-muted); }
+
+    footer.colophon {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media print {
+      body { background: #fff; color: #111; padding: 0; }
+      .kpi-tile, .viz-card, .table-wrap, .sector-watch-box, .cue-item, .bottom-line {
+        background: #fff; border: 1px solid #ccc; break-inside: avoid;
+      }
+      .sw-item { background: #f8fafc; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="masthead">
+      <div>
+        <div class="masthead-kicker">Indian Equities • Sector Rotation • Commodities • Forex</div>
+        <h1 class="paper-title">The Indian Market Evening Brief</h1>
+        <p class="paper-tagline">Illustrative model portfolio — the live report integrates all holdings with live market data.</p>
+      </div>
+      <div class="edition-pill">
+        <strong>Friday, Nov 27, 2026 • 6:48 AM IST</strong><br />
+        Equities Cutoff: Thu, Nov 26 Close • Macro &amp; FX: Fri, Nov 27 Pre-Market
+      </div>
+    </header>
+
+    <!-- EXECUTIVE BOTTOM LINE -->
+    <div class="bottom-line" role="region" aria-label="Executive Bottom Line">
+      <span class="bottom-line-tag">Executive Bottom Line</span>
+      <strong>What Changed:</strong> Indian equities rose for a second straight session on Thursday, Nov 26—Nifty 50 climbed +0.25% (+65.25 pts) to <strong>25,884.50</strong> and Sensex gained +0.46% (+390.31 pts) to <strong>84,328.59</strong>—while USD/INR settled near <strong>₹92.44–₹92.45</strong> and retail 22K gold traded at <strong>₹11,540/g</strong> (24K <strong>₹12,589/g</strong>). <strong>Why:</strong> Sustained institutional inflows (FIIs +₹5,843 Cr and DIIs +₹5,631 Cr on Nov 26) lifted IT, Realty, and Metals, while Brent crude (~$95–$96.68/bbl) stayed elevated on Middle East supply tensions and US tariff headlines kept FX guarded. <strong>Friday Watch:</strong> Track follow-through above 25,885–26,000 on Nifty 50 as US markets reopen after Thanksgiving, alongside crude oil and USD/INR.
+    </div>
+
+    <!-- STRIP 1A: BENCHMARK INDICES, VOLATILITY & SOVEREIGN YIELD -->
+    <div class="strip-caption">
+      <span>1A. Benchmark Indices, Volatility &amp; Sovereign Yield</span>
+      <span>As of Thu, Nov 26, 2026 Close • Fri, Nov 27 Pre-Market</span>
+    </div>
+    <div class="kpi-grid" role="region" aria-label="Benchmark Indices and Rates">
+      <div class="kpi-tile">
+        <div class="tile-label">NIFTY 50</div>
+        <div class="tile-val">25,884.50</div>
+        <div class="tile-chg up">+65.25 (+0.25%)</div>
+        <div class="tile-sub">Prev: 25,819.25 • NSE</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="tile-label">BSE SENSEX</div>
+        <div class="tile-val">84,328.59</div>
+        <div class="tile-chg up">+390.31 (+0.46%)</div>
+        <div class="tile-sub">Prev: 83,938.28 • BSE</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="tile-label">NIFTY MIDCAP 100</div>
+        <div class="tile-val">+0.32%</div>
+        <div class="tile-chg up">SmallCap +0.74%</div>
+        <div class="tile-sub">Thu, Nov 26 • NSE</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="tile-label">FII / DII CASH</div>
+        <div class="tile-val">+₹5,843 Cr</div>
+        <div class="tile-chg up">DII: +₹5,631 Cr</div>
+        <div class="tile-sub">Thu, Nov 26 • NSE/BSE</div>
+      </div>
+      <div class="kpi-tile amber-top">
+        <div class="tile-label">BRENT CRUDE</div>
+        <div class="tile-val">$96.68</div>
+        <div class="tile-chg down">+0.30% (WTI $85.25)</div>
+        <div class="tile-sub">Middle East supply risk</div>
+      </div>
+      <div class="kpi-tile amber-top">
+        <div class="tile-label">INDIA 10Y YIELD</div>
+        <div class="tile-val">7.19%</div>
+        <div class="tile-chg up">-6 bps (-23 bps MTD)</div>
+        <div class="tile-sub">Recent sovereign mark</div>
+      </div>
+    </div>
+
+    <!-- STRIP 1B: FX, GOLD 22K & HDFC GOLD ETF, SILVER 1G & HDFC SILVER ETF -->
+    <div class="strip-caption">
+      <span>1B. FX, Gold (22K &amp; HDFC Gold ETF) &amp; Silver (1g &amp; HDFC Silver ETF)</span>
+      <span>Updated: Fri, Nov 27, 2026 (06:53 AM IST)</span>
+    </div>
+    <div class="kpi-grid" role="region" aria-label="FX, Gold 22K, HDFC Gold ETF, Silver 1g, and HDFC Silver ETF">
+      <div class="kpi-tile amber-top">
+        <div class="tile-label">USD / INR Spot</div>
+        <div class="tile-val">₹92.45</div>
+        <div class="tile-chg down">-0.23% INR (26 Nov ₹92.44)</div>
+        <div class="tile-sub">Fri, Nov 27 Pre-Market</div>
+      </div>
+      <div class="kpi-tile amber-top">
+        <div class="tile-label">Gold 22K (1g Retail)</div>
+        <div class="tile-val">₹11,540</div>
+        <div class="tile-chg up">+₹240/g (24K ₹12,589)</div>
+        <div class="tile-sub">Thu, Nov 26 • India Retail</div>
+      </div>
+      <div class="kpi-tile indigo-top">
+        <div class="tile-label">HDFC Gold ETF</div>
+        <div class="tile-val">₹104.38</div>
+        <div class="tile-chg up">+₹0.73 (+0.70% vs ₹103.65)</div>
+        <div class="tile-sub">NSE Close • Thu, Nov 26</div>
+      </div>
+      <div class="kpi-tile amber-top">
+        <div class="tile-label">Silver 999 (1g Retail)</div>
+        <div class="tile-val">₹165.00</div>
+        <div class="tile-chg neutral">₹0.00 (₹1,65,000/kg)</div>
+        <div class="tile-sub">Thu, Nov 26 • India Retail</div>
+      </div>
+      <div class="kpi-tile indigo-top">
+        <div class="tile-label">HDFC Silver ETF</div>
+        <div class="tile-val">₹142.93</div>
+        <div class="tile-chg up">+₹3.80 (+2.73% vs ₹139.13)</div>
+        <div class="tile-sub">NSE/BSE Close • Thu, Nov 26</div>
+      </div>
+    </div>
+
+    <!-- SECTION 01: INSTITUTIONAL FLOWS, DERIVATIVES & MONDAY CUES -->
+    <section aria-labelledby="sec-flows">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-num">01</span>
+          <h2 class="section-title" id="sec-flows">Institutional Flows, Holiday Re-Open &amp; Wednesday-Open Drivers</h2>
+        </div>
+        <span class="as-of-tag">Updated: Wed, Nov 25, 2026 (08:02 AM IST)</span>
+      </div>
+
+      <div class="cue-bar" role="region" aria-label="Thursday Session &amp; Global Cues">
+        <div class="cue-item">
+          <strong>FII &amp; DII Cash (Nov 25) <span class="badge b-fact">Fact</span></strong>
+          FII Cash: <span class="up">+₹4,479.08 Cr</span><br />
+          DII Cash: <span class="up">+₹4,018.72 Cr</span>
+        </div>
+        <div class="cue-item">
+          <strong>US Trade &amp; Tariff Cues <span class="badge b-fact">Fact</span></strong>
+          25% US tariff proposed<br />
+          17% cap w/ bilateral deal
+        </div>
+        <div class="cue-item">
+          <strong>Brent Crude (Thu AM) <span class="badge b-fact">Fact</span></strong>
+          Brent: <strong>~$94.66/bbl</strong><br />
+          Saudi facility supply risk
+        </div>
+        <div class="cue-item">
+          <strong>US Holiday Liquidity <span class="badge b-fact">Fact</span></strong>
+          US markets closed Thu<br />
+          Thanksgiving Day holiday
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- SVG 1: FII vs DII Flows -->
+        <div class="viz-card">
+          <div class="viz-title">Institutional Activity: Cash vs. Derivatives (Nov 20)</div>
+          <div class="viz-subtitle">FIIs extend cash buying to 15 straight sessions (₹1,11,949 Cr Nov MTD) while staying net short 70,454 index futures</div>
+          <svg viewBox="0 0 460 258" role="img" aria-label="Horizontal bar chart of FII and DII cash and derivatives positioning on November 23, 2026">
+            <line x1="220" y1="8" x2="220" y2="218" stroke="#475569" stroke-width="1.5" stroke-dasharray="3,2"/>
+
+            <text x="8" y="21" fill="#f1f5f9" font-size="12" font-weight="600">FII Cash Prov. (Nov 23)</text>
+            <rect x="220" y="26" width="113" height="16" rx="3" fill="#14b8a6"/>
+            <text x="340" y="39" fill="#2dd4bf" font-size="12.5" font-weight="700">+₹5,672.99 Cr</text>
+
+            <text x="8" y="63" fill="#cbd5e1" font-size="12">FII Cash Final (Nov 20)</text>
+            <rect x="220" y="68" width="150" height="16" rx="3" fill="#14b8a6" opacity="0.7"/>
+            <text x="377" y="81" fill="#2dd4bf" font-size="12.5" font-weight="600">+₹10,308.42 Cr</text>
+
+            <text x="8" y="105" fill="#f1f5f9" font-size="12" font-weight="600">DII Cash Prov. (Nov 23)</text>
+            <rect x="165" y="110" width="55" height="16" rx="3" fill="#f43f5e"/>
+            <text x="158" y="123" text-anchor="end" fill="#fb7185" font-size="12.5" font-weight="700">-₹2,760.12 Cr</text>
+
+            <text x="8" y="147" fill="#cbd5e1" font-size="12">FII Index Options Net</text>
+            <rect x="220" y="152" width="90" height="16" rx="3" fill="#818cf8"/>
+            <text x="317" y="165" fill="#a5b4fc" font-size="12.5" font-weight="700">2.21 L Net Long</text>
+
+            <text x="8" y="189" fill="#cbd5e1" font-size="12">FII Index Futures Net</text>
+            <rect x="150" y="194" width="70" height="16" rx="3" fill="#f59e0b"/>
+            <text x="143" y="207" text-anchor="end" fill="#fbbf24" font-size="12.5" font-weight="700">-90,949 Contracts</text>
+
+            <text x="8" y="236" fill="#8492a6" font-size="11">Note: Provisional FII/DII cash for Nov 23, 2026; index futures net short</text>
+            <text x="8" y="250" fill="#8492a6" font-size="11">increased by 20,495 contracts to -90,949 ahead of Tue, Nov 24 expiry.</text>
+          </svg>
+        </div>
+
+        <!-- SVG 2: Mobile-Friendly Technical & Options Ladder -->
+        <div class="viz-card">
+          <div class="viz-title">Nifty &amp; Bank Nifty Market Profile &amp; Options Levels</div>
+          <div class="viz-subtitle">Verified Market Profile Value Areas &amp; Dec 29 Expiry OI Walls (PCR 1.00)</div>
+          <svg viewBox="0 0 460 225" role="img" aria-label="Technical support and resistance ladder for Nifty 50 and Bank Nifty on November 23, 2026">
+            <rect x="8" y="12" width="444" height="34" rx="6" fill="rgba(244, 63, 94, 0.14)" stroke="#f43f5e" stroke-width="1"/>
+            <text x="20" y="34" fill="#fb7185" font-size="13" font-weight="700">25,800.60 • Prior High / Supply Zone</text>
+            <text x="440" y="34" text-anchor="end" fill="#cbd5e1" font-size="12">+1.78% above</text>
+
+            <rect x="8" y="54" width="444" height="36" rx="6" fill="rgba(245, 158, 11, 0.18)" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="20" y="77" fill="#fbbf24" font-size="13.5" font-weight="800">25,349.65 • Nifty Spot Close (-1.75%)</text>
+            <text x="440" y="77" text-anchor="end" fill="#fbbf24" font-size="12" font-weight="700">SPOT</text>
+
+            <rect x="8" y="98" width="444" height="34" rx="6" fill="rgba(56, 189, 248, 0.14)" stroke="#38bdf8" stroke-width="1"/>
+            <text x="20" y="120" fill="#38bdf8" font-size="13" font-weight="700">25,300 • Immediate Psychological Support</text>
+            <text x="440" y="120" text-anchor="end" fill="#cbd5e1" font-size="12">-0.20% away</text>
+
+            <rect x="8" y="140" width="444" height="34" rx="6" fill="rgba(20, 184, 166, 0.14)" stroke="#14b8a6" stroke-width="1"/>
+            <text x="20" y="162" fill="#2dd4bf" font-size="13" font-weight="700">25,000 • Major Put OI Cushion</text>
+            <text x="440" y="162" text-anchor="end" fill="#cbd5e1" font-size="12">-1.38% away</text>
+
+            <text x="10" y="198" fill="#e2e8f0" font-size="12.5" font-weight="600">Bank Nifty Close: <tspan fill="#fb7185">62,585.35 (-3.17%)</tspan> | <tspan fill="#2dd4bf">VAL Ref: 63,181</tspan></text>
+            <text x="10" y="216" fill="#8492a6" font-size="11.5">Reversal below prior VAH/VAL signals profit-taking into monthly expiry.</text>
+          </svg>
+        </div>
+      </div>
+      <div class="source-bar">
+        Sources: <a href="https://www.nseindia.in/reports/fii-dii" target="_blank" rel="noopener noreferrer">NSE FII/DII Report</a> • <a href="https://www.niftytrader.in/markets/fiis-net-buy-112-lakh-crore-november/" target="_blank" rel="noopener noreferrer">NiftyTrader F&amp;O OI</a> • <a href="https://www.quantsapp.com/fii-dii" target="_blank" rel="noopener noreferrer">Quantsapp</a> • <a href="https://www.kotakneo.com/indices/global-indices/gift-nifty/" target="_blank" rel="noopener noreferrer">Kotak Neo GIFT Nifty</a>
+      </div>
+    </section>
+
+    <!-- SECTION 02: SECTOR NEWS & INDEX SCORECARD + SECTOR TO WATCH -->
+    <section aria-labelledby="sec-sectors">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-num">02</span>
+          <h2 class="section-title" id="sec-sectors">Sector News &amp; NSE Index Scorecard</h2>
+        </div>
+        <span class="as-of-tag">As of Mon, Nov 23, 2026 Close</span>
+      </div>
+
+      <div class="viz-card" style="margin-bottom: 16px;">
+        <div class="viz-title">NSE &amp; Benchmark Sectoral Moves — Nov 23, 2026 (% Change)</div>
+        <div class="viz-subtitle">14 of 16 sectors finished lower on profit-taking; Nifty IT (+1.7%–2.0%) and Consumer Durables (+0.52%) led</div>
+        <svg viewBox="0 0 860 260" role="img" aria-label="Sectoral performance chart on November 23, 2026 with non-overlapping labels">
+          <!-- Left Label Column: x=10 to x=205 | Negative Bar Zone: x=215 to x=480 | 0% Axis: x=480 | Positive Bar Zone: x=480 to x=840 -->
+          <line x1="208" y1="6" x2="208" y2="232" stroke="#1e293b" stroke-width="1"/>
+          <line x1="480" y1="6" x2="480" y2="232" stroke="#475569" stroke-width="1.5" stroke-dasharray="3,2"/>
+
+          <!-- Row 1: Nifty IT (+1.85% avg) -->
+          <text x="10" y="23" fill="#f1f5f9" font-size="13" font-weight="600">Nifty IT</text>
+          <rect x="480" y="10" width="84" height="15" rx="3" fill="#14b8a6"/>
+          <text x="572" y="23" fill="#2dd4bf" font-size="12.5" font-weight="700">+1.70% to +2.00%</text>
+
+          <!-- Row 2: BSE Consumer Durables (+0.52%) -->
+          <text x="10" y="47" fill="#f1f5f9" font-size="13" font-weight="600">BSE Consumer Durables</text>
+          <rect x="480" y="34" width="26" height="15" rx="3" fill="#14b8a6" opacity="0.85"/>
+          <text x="514" y="47" fill="#2dd4bf" font-size="12.5" font-weight="700">+0.52% (62,026.97)</text>
+
+          <!-- Row 3: Nifty NBFC (+0.32%) -->
+          <text x="10" y="71" fill="#cbd5e1" font-size="13">Nifty NBFC</text>
+          <rect x="480" y="58" width="16" height="15" rx="3" fill="#38bdf8"/>
+          <text x="504" y="71" fill="#38bdf8" font-size="12.5" font-weight="600">+0.32% (56,033.41)</text>
+
+          <!-- Row 4: BSE Healthcare (-0.18%) -->
+          <text x="10" y="95" fill="#cbd5e1" font-size="13">BSE Healthcare</text>
+          <rect x="470" y="82" width="10" height="15" rx="2" fill="#f59e0b"/>
+          <text x="462" y="95" text-anchor="end" fill="#fbbf24" font-size="12.5" font-weight="600">-0.18% (53,157.01)</text>
+
+          <!-- Row 5: Nifty FMCG (-0.46%) -->
+          <text x="10" y="119" fill="#cbd5e1" font-size="13">Nifty FMCG</text>
+          <rect x="458" y="106" width="22" height="15" rx="2" fill="#f59e0b"/>
+          <text x="450" y="119" text-anchor="end" fill="#fbbf24" font-size="12.5" font-weight="600">-0.46% (48,312.55)</text>
+
+          <!-- Row 6: BSE Auto (-0.78%) -->
+          <text x="10" y="143" fill="#cbd5e1" font-size="13">BSE Auto</text>
+          <rect x="444" y="130" width="36" height="15" rx="2" fill="#f59e0b"/>
+          <text x="436" y="143" text-anchor="end" fill="#fbbf24" font-size="12.5" font-weight="600">-0.78% (62,846.54)</text>
+
+          <!-- Row 7: Nifty Midcap 100 (-1.01%) -->
+          <text x="10" y="167" fill="#cbd5e1" font-size="13">Nifty Midcap 100</text>
+          <rect x="434" y="154" width="46" height="15" rx="2" fill="#f43f5e" opacity="0.85"/>
+          <text x="426" y="167" text-anchor="end" fill="#fb7185" font-size="12.5" font-weight="700">-1.01% (61,403.20)</text>
+
+          <!-- Row 8: Banks & Financials (-3.17% BN) -->
+          <text x="10" y="191" fill="#f1f5f9" font-size="13" font-weight="600">Banks / Financials / PSU</text>
+          <rect x="366" y="178" width="114" height="15" rx="3" fill="#f43f5e"/>
+          <text x="358" y="191" text-anchor="end" fill="#fb7185" font-size="12.5" font-weight="700">-2.40% to -3.30% (BN -3.17%)</text>
+
+          <!-- Row 9: Nifty Metal (-3.70%) -->
+          <text x="10" y="215" fill="#f1f5f9" font-size="13" font-weight="600">Nifty Metal</text>
+          <rect x="348" y="202" width="132" height="15" rx="3" fill="#f43f5e"/>
+          <text x="340" y="215" text-anchor="end" fill="#fb7185" font-size="12.5" font-weight="700">-3.70% (Worst Sector)</text>
+
+          <text x="10" y="246" fill="#8492a6" font-size="11.5">Note: Banking/financials saw profit booking after 18%–22.5% gains over the prior four weeks.</text>
+        </svg>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sector Index</th>
+              <th>Nov 20 Close &amp; %</th>
+              <th>Verified Sector News &amp; Catalysts <span class="badge b-fact">Fact</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Nifty Private Bank</strong><br /><strong>Nifty Bank</strong></td>
+              <td><span class="up">+3.01% (31,671.75)</span><br /><span class="up">+2.49% (64,635.20)</span></td>
+              <td>Over 50% of H1 November’s record ₹84,291 Cr FPI inflows went into banking/finance. IndusInd Bank (+8.59% to ₹1,003.00) and City Union Bank (+6.25% to ₹248.80) led mid-tier banks alongside Axis Bank and HDFC Bank. Over the weekend (Nov 21), SEBI Chairman Tuhin Kanta Pandey confirmed plans to simplify FPI rules, cut onboarding to 5 days, and enable video KYC for NRIs.</td>
+            </tr>
+            <tr>
+              <td><strong>Nifty Hospitals</strong><br /><strong>Nifty Pharma</strong></td>
+              <td><span class="up">+3.45% (4,491.40)</span><br /><span class="up">+0.05% (28,386.90)</span></td>
+              <td>Hospital chains topped all NSE sectoral indices on institutional upgrades, led by Apollo Hospitals and Max Healthcare. Natco Pharma disclosed USFDA EIR clearance (VAI status) for its Vizag facility.</td>
+            </tr>
+            <tr>
+              <td><strong>Nifty IT</strong></td>
+              <td><span class="up">+1.30% (31,322.65)</span></td>
+              <td>Outperformed Asian tech peers (which posted their worst week since March 2020) as domestic export-hedge buying and a firmer rupee (₹92.67/USD) supported large-cap IT.</td>
+            </tr>
+            <tr>
+              <td><strong>Nifty Auto &amp; Realty</strong></td>
+              <td><span class="up">Auto +0.65%</span><br /><span class="up">Realty +1.71%</span></td>
+              <td>Maruti Suzuki extended gains alongside lower crude oil prices ($90.35 Brent) and a 23 bps MTD drop in India 10Y bond yields to 7.19%, lifting rate-sensitive realty stocks.</td>
+            </tr>
+            <tr>
+              <td><strong>Nifty Metal &amp; Consumer</strong></td>
+              <td><span class="down">Metal -0.23%</span><br /><span class="down">Durables -0.40%</span></td>
+              <td>Metals stayed subdued after EU anti-dumping duties on Indian cold-rolled steel weighed on Tata Steel, even as October core sector steel output grew 7.3% YoY. Titan and jewellery stocks lagged following Friday’s MCX gold (-3.38%) and silver (-3.89%) drop.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SECTOR TO WATCH CALLOUT -->
+      <div class="sector-watch-box" role="region" aria-label="Sectors to Watch Next Session">
+        <div class="sector-watch-title">Sector to Watch Next Session (News + Technical Synthesis) <span class="badge b-view">View</span></div>
+        <div class="sector-watch-grid">
+          <div class="sw-item">
+            <strong style="color:var(--accent-teal);">1. Primary Momentum Watch — Nifty Private Bank (+3.01%) / Bank Nifty (64,635.20):</strong><br />
+            <em>Why:</em> Anchored by 15 straight sessions of FII cash buying (over half directed to financials), strong volume breakouts in IndusInd Bank (+8.59%) and CUB (+6.25%), and weekend confirmation from SEBI Chairman Tuhin Kanta Pandey on faster FPI onboarding and simplified rules. <em>Technical Check:</em> Watch whether Bank Nifty holds above its Value Area High (<strong>64,581</strong>, -0.08% below close); invalidation sits below <strong>63,181</strong> (VAL, -2.25% away).
+          </div>
+          <div class="sw-item">
+            <strong style="color:var(--accent-sky);">2. Relative Strength Watch — Nifty Hospitals (+3.45%) &amp; Nifty IT (+1.30%):</strong><br />
+            <em>Why:</em> Nifty Hospitals posted the strongest single-day index gain on institutional upgrades, while Nifty IT decoupled from the global AI/semiconductor selloff. <em>Technical Check:</em> Watch follow-through above Friday’s closing highs (4,491.40 in Hospitals; 31,322.65 in IT) if GIFT Nifty’s +0.35% lead holds at Monday’s open.
+          </div>
+        </div>
+      </div>
+      <div class="source-bar">
+        Sources: <a href="https://www.oquilia.com/markets/today/2026-11-20" target="_blank" rel="noopener noreferrer">Oquilia NSE Sectoral Close</a> • <a href="https://www.angelone.in/news/market-updates/sebi-plans-to-ease-fpi-rules-and-simplify-access-to-indian-markets" target="_blank" rel="noopener noreferrer">Angel One SEBI Update</a> • <a href="https://www.kotakneo.com/news/market-news/closing-bell-20-november-2026-sensex-nifty-rally-on-banking-it-stocks-and-fii-buying/" target="_blank" rel="noopener noreferrer">Kotak Neo</a> • <a href="https://www.business-standard.com/markets/news/rupee-set-for-best-monthly-gain-in-8-years-on-strong-foreign-fund-inflows-126112001061_1.html" target="_blank" rel="noopener noreferrer">Business Standard</a>
+      </div>
+    </section>
+
+    <!-- SECTION 03: STOCK FOCUS RADAR -->
+    <section aria-labelledby="sec-stocks">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-num">03</span>
+          <h2 class="section-title" id="sec-stocks">Stock Focus Radar — Event, Filing &amp; Technical Triggers</h2>
+        </div>
+        <span class="as-of-tag">Prices as of Nov 20, 2026 Close</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Stock &amp; Sector</th>
+              <th>Nov 20 Close</th>
+              <th>Verified Catalyst / Filing <span class="badge b-fact">Fact</span></th>
+              <th>Actionable Trigger &amp; Invalidation <span class="badge b-view">View</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>IndusInd Bank &amp; City Union Bank</strong><br /><span style="color:var(--text-muted);font-size:0.76rem;">Private Banks</span></td>
+              <td>₹1,003.00 (+8.59%)<br />₹248.80 (+6.25%)</td>
+              <td>Top NSE F&amp;O banking gainers on heavy institutional volume alongside Axis Bank and HDFC Bank; backed by SEBI’s weekend FPI simplification roadmap.</td>
+              <td><strong>Trigger:</strong> Sustained trade above ₹1,005 (IndusInd) / ₹250 (CUB) after Monday’s opening range.<br /><strong>Invalidation:</strong> Close below Friday’s midpoint (₹965 / ₹241).</td>
+            </tr>
+            <tr>
+              <td><strong>Apollo Hospitals &amp; Max Healthcare</strong><br /><span style="color:var(--text-muted);font-size:0.76rem;">Healthcare / Hospitals</span></td>
+              <td>Nifty Hospitals +3.45%</td>
+              <td>Led Nifty 50 gainers following institutional upgrades, lifting Nifty Hospitals to 4,491.40 (+3.45%).</td>
+              <td><strong>Trigger:</strong> Follow-through above Friday’s intraday high on &gt;1.2x volume.<br /><strong>Invalidation:</strong> Close below Friday’s opening low.</td>
+            </tr>
+            <tr>
+              <td><strong>Natco Pharma</strong><br /><span style="color:var(--text-muted);font-size:0.76rem;">Pharmaceuticals</span></td>
+              <td>Nov 20 Filing</td>
+              <td>Received USFDA Establishment Inspection Report (EIR) with Voluntary Action Indicated (VAI) status for its Vizag facility.</td>
+              <td><strong>Trigger:</strong> Breakout above Friday’s closing range on opening volume.<br /><strong>Invalidation:</strong> Reversal below Friday’s VWAP.</td>
+            </tr>
+            <tr>
+              <td><strong>ONGC &amp; Oil India</strong><br /><span style="color:var(--text-muted);font-size:0.76rem;">Upstream Oil (Negative Watch)</span></td>
+              <td>Core Crude -4.1% YoY</td>
+              <td>Brent crude ($90.35 Jan) posted its third straight weekly fall while October domestic crude oil output contracted 4.1% YoY (refinery growth slowed to 3.4%).</td>
+              <td><strong>Trigger:</strong> Breakdown below 20-DMA if Brent slips under $89/bbl.<br /><strong>Invalidation:</strong> Reclaim of $92.50 Brent on Strait of Hormuz supply escalation.</td>
+            </tr>
+            <tr>
+              <td><strong>Titan &amp; Gold NBFCs</strong><br /><span style="color:var(--text-muted);font-size:0.76rem;">Jewellery / Gold Loans</span></td>
+              <td>Nifty 50 Laggard</td>
+              <td>Second-order drag from gold’s worst weekly drop since March (~9% weekly fall to ~$3,538/oz; MCX Gold -3.38% Fri), affecting retail jewellery sentiment and gold-loan LTV buffers.</td>
+              <td><strong>Trigger:</strong> Watch for breakdown below Friday’s low if MCX Gold opens below ₹1,22,500.<br /><strong>Invalidation:</strong> Reclaim of Friday’s opening high.</td>
+            </tr>
+            <tr>
+              <td><strong>Tata Steel</strong><br /><span style="color:var(--text-muted);font-size:0.76rem;">Ferrous Metals</span></td>
+              <td>Nifty 50 Laggard</td>
+              <td>Pressured by new EU anti-dumping duties on Indian cold-rolled steel exports, offsetting 7.3% YoY growth in India’s October core steel output.</td>
+              <td><strong>Trigger:</strong> Continuation below Friday’s low on sustained volume.<br /><strong>Invalidation:</strong> Reclaim of Friday’s opening high.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 04: COMMODITIES DESK & WEEK-AHEAD CALENDAR -->
+    <section aria-labelledby="sec-commodities">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-num">04</span>
+          <h2 class="section-title" id="sec-commodities">Commodities Desk &amp; Friday Session Watch</h2>
+        </div>
+        <span class="as-of-tag">Updated: Fri, Nov 27, 2026 (06:48 AM IST)</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="viz-card">
+          <div class="viz-title">Multi-Commodity Moves — Energy, Metals &amp; Bullion</div>
+          <div class="viz-subtitle">Latest available moves across Crude, Gas, Industrial Metals &amp; Bullion</div>
+          <svg viewBox="0 0 460 282" role="img" aria-label="Multi-commodity moves across Coal, Steel, WTI Crude, Brent Crude, Copper, Natural Gas, Gold, and Silver">
+            <line x1="184" y1="8" x2="184" y2="232" stroke="#1e293b" stroke-width="1"/>
+            <line x1="278" y1="8" x2="278" y2="232" stroke="#475569" stroke-width="1.5" stroke-dasharray="3,2"/>
+
+            <text x="8" y="23" fill="#f1f5f9" font-size="11.2" font-weight="600">Coal (~$151.50)</text>
+            <rect x="278" y="11" width="74" height="13" rx="3" fill="#14b8a6"/>
+            <text x="358" y="23" fill="#2dd4bf" font-size="11.2" font-weight="700">+2.78%</text>
+
+            <text x="8" y="48" fill="#cbd5e1" font-size="11.2">Steel (~$3,070)</text>
+            <rect x="278" y="36" width="22" height="13" rx="2" fill="#38bdf8"/>
+            <text x="306" y="48" fill="#38bdf8" font-size="11.2" font-weight="600">+0.56%</text>
+
+            <text x="8" y="73" fill="#cbd5e1" font-size="11.2">WTI Crude (~$85.25/bbl)</text>
+            <rect x="278" y="61" width="16" height="13" rx="2" fill="#f59e0b"/>
+            <text x="300" y="73" fill="#fbbf24" font-size="11.2" font-weight="600">+0.38%</text>
+
+            <text x="8" y="98" fill="#f1f5f9" font-size="11.2" font-weight="600">Brent Crude (~$96.68/bbl)</text>
+            <rect x="278" y="86" width="14" height="13" rx="2" fill="#f59e0b"/>
+            <text x="298" y="98" fill="#fbbf24" font-size="11.2" font-weight="700">+0.30%</text>
+
+            <text x="8" y="123" fill="#cbd5e1" font-size="11.2">Copper (~$5.37/lb | ₹1,129)</text>
+            <rect x="278" y="111" width="11" height="13" rx="2" fill="#818cf8"/>
+            <text x="295" y="123" fill="#a5b4fc" font-size="11.2" font-weight="600">+0.19% (+0.20% MCX)</text>
+
+            <text x="8" y="148" fill="#cbd5e1" font-size="11.2">Natural Gas (~$3.59/mmBtu)</text>
+            <rect x="278" y="136" width="8" height="13" rx="2" fill="#38bdf8" opacity="0.85"/>
+            <text x="292" y="148" fill="#38bdf8" font-size="11.2" font-weight="600">+0.11%</text>
+
+            <text x="8" y="173" fill="#cbd5e1" font-size="11.2">Spot Gold (~$3,567.80/oz)</text>
+            <rect x="278" y="161" width="4" height="13" rx="2" fill="#f59e0b" opacity="0.85"/>
+            <text x="288" y="173" fill="#fbbf24" font-size="11.2" font-weight="600">+0.02%</text>
+
+            <text x="8" y="198" fill="#f1f5f9" font-size="11.2" font-weight="600">Spot Silver (~$41.59/oz)</text>
+            <rect x="232" y="186" width="46" height="13" rx="2" fill="#f43f5e"/>
+            <text x="226" y="198" text-anchor="end" fill="#fb7185" font-size="11.2" font-weight="700">-4.12%</text>
+
+            <text x="8" y="223" fill="#cbd5e1" font-size="11.2">India Ref (₹1,21,910/10g Gold)</text>
+            <text x="284" y="223" fill="#cbd5e1" font-size="11.2">Silver ₹1,43,770/kg</text>
+
+            <text x="8" y="246" fill="#8492a6" font-size="10.4">Covers Energy (Brent, WTI, Nat Gas, Coal), Metals (Copper, Steel), and Bullion.</text>
+            <text x="8" y="260" fill="#8492a6" font-size="10.4">Middle East supply risks keep Brent &gt;$95/bbl; US markets reopen Fri post-Thanksgiving.</text>
+          </svg>
+        </div>
+
+        <div class="viz-card">
+          <div class="viz-title">Energy, Metals &amp; Friday Watch (Nov 27, 2026)</div>
+          <div class="viz-subtitle">Multi-commodity drivers &amp; session setup</div>
+          <div style="display: grid; gap: 9px; font-size: 0.85rem; color: var(--text-secondary);">
+            <div style="background: var(--bg-surface-alt); padding: 9px 11px; border-radius: 6px;">
+              <strong style="color: var(--accent-amber);">Energy (Brent ~$96.68 • WTI ~$85.25 • Nat Gas ~$3.59):</strong> Escalating Middle East attacks have lifted Brent above $95–$96/bbl, widening its spread over WTI (~$11.43/bbl).
+            </div>
+            <div style="background: var(--bg-surface-alt); padding: 9px 11px; border-radius: 6px;">
+              <strong style="color: var(--accent-indigo);">Industrial Metals &amp; Coal (Copper ~$5.37/lb • Steel ~$3,070 • Coal ~$151.50):</strong> Base metals and coal stay active while tariff negotiations and global industrial demand remain in focus.
+            </div>
+            <div style="background: var(--bg-surface-alt); padding: 9px 11px; border-radius: 6px;">
+              <strong style="color: var(--accent-sky);">Fri, Nov 27 Watch:</strong> Watch Nifty 50 (25,884.50) and Sensex (84,328.59) after strong FII (+₹5,843 Cr) and DII (+₹5,631 Cr) cash buying on Nov 26, alongside crude oil and USD/INR (~92.44–92.45).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: MODEL PORTFOLIO — ILLUSTRATIVE MULTI-ASSET SUMMARY -->
+    <section aria-labelledby="sec-portfolio">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-num">05</span>
+          <h2 class="section-title" id="sec-portfolio">Model Portfolio — Illustrative Multi-Asset Summary</h2>
+        </div>
+        <span class="as-of-tag">Hypothetical ₹10,00,000 Sleeve • Updated: Fri, Nov 27, 2026 (06:53 AM IST)</span>
+      </div>
+
+      <!-- Portfolio Top KPI Strip -->
+      <div class="kpi-grid" role="region" aria-label="Consolidated Model Portfolio Summary">
+        <div class="kpi-tile">
+          <div class="tile-label">Model Capital</div>
+          <div class="tile-val">₹10,00,000</div>
+          <div class="tile-chg neutral">5 Asset Sleeves</div>
+          <div class="tile-sub">Illustrative Benchmark</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="tile-label">Marked Value</div>
+          <div class="tile-val">₹10,96,521</div>
+          <div class="tile-chg up">+₹96,521 (+9.65%)</div>
+          <div class="tile-sub">Net Unrealized P&amp;L</div>
+        </div>
+        <div class="kpi-tile amber-top">
+          <div class="tile-label">Respective-Day Δ</div>
+          <div class="tile-val">+0.79%</div>
+          <div class="tile-chg up">+₹8,589.35 Session Move</div>
+          <div class="tile-sub">26 Nov IN / 25 Nov US</div>
+        </div>
+        <div class="kpi-tile indigo-top">
+          <div class="tile-label">Top Alpha Driver</div>
+          <div class="tile-val">BEL (400)</div>
+          <div class="tile-chg up">+₹49,800 (+44.46%)</div>
+          <div class="tile-sub">14.76% Model Weight</div>
+        </div>
+      </div>
+
+      <!-- Model Portfolio Holdings Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sleeve</th>
+              <th>Holding / Scheme</th>
+              <th>Qty / Units</th>
+              <th>Avg Cost</th>
+              <th>Latest Price</th>
+              <th>Current Value</th>
+              <th>Respective-Day Δ</th>
+              <th>Total P&amp;L</th>
+              <th>Weight</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Domestic Midcap</td>
+              <td><strong>HDFC Mid Cap Fund (Dir-G)</strong></td>
+              <td>1,100.00</td>
+              <td>₹215.00</td>
+              <td>₹232.52*</td>
+              <td>₹2,55,772.00</td>
+              <td style="color:var(--text-muted);">T+1 NAV Pending</td>
+              <td class="up">+₹19,272.00 (+8.15%)</td>
+              <td>23.33%</td>
+            </tr>
+            <tr>
+              <td>Domestic Midcap</td>
+              <td><strong>Edelweiss Mid Cap Fund (Dir-G)</strong></td>
+              <td>1,650.00</td>
+              <td>₹120.00</td>
+              <td>₹128.10*</td>
+              <td>₹2,11,365.00</td>
+              <td style="color:var(--text-muted);">T+1 NAV Pending</td>
+              <td class="up">+₹13,365.00 (+6.75%)</td>
+              <td>19.28%</td>
+            </tr>
+            <tr>
+              <td>Domestic Defence</td>
+              <td><strong>BEL (Defence Electronics)</strong></td>
+              <td>400</td>
+              <td>₹280.00</td>
+              <td>₹404.50</td>
+              <td>₹1,61,800.00</td>
+              <td class="up">+0.05% (26 Nov)<br/><span style="font-size:0.76rem;">(+₹80.00)</span></td>
+              <td class="up">+₹49,800.00 (+44.46%)</td>
+              <td>14.76%</td>
+            </tr>
+            <tr>
+              <td>Global Tech ETF</td>
+              <td><strong>MON100 (Motilal Nasdaq 100 ETF)</strong></td>
+              <td>430</td>
+              <td>₹295.00</td>
+              <td>₹302.34</td>
+              <td>₹1,30,006.20</td>
+              <td class="up">+2.83% (26 Nov)<br/><span style="font-size:0.76rem;">(+₹3,573.30)</span></td>
+              <td class="up">+₹3,156.20 (+2.49%)</td>
+              <td>11.86%</td>
+            </tr>
+            <tr>
+              <td>Domestic Large Cap</td>
+              <td><strong>HDFCBANK (Private Bank)</strong></td>
+              <td>150</td>
+              <td>₹800.00</td>
+              <td>₹862.00</td>
+              <td>₹1,29,300.00</td>
+              <td class="up">+1.87% (26 Nov)<br/><span style="font-size:0.76rem;">(+₹2,370.00)</span></td>
+              <td class="up">+₹9,300.00 (+7.75%)</td>
+              <td>11.79%</td>
+            </tr>
+            <tr>
+              <td>Precious Metals</td>
+              <td><strong>HDFCGOLD (Gold ETF)</strong></td>
+              <td>1,100</td>
+              <td>₹101.50</td>
+              <td>₹104.38</td>
+              <td>₹1,14,818.00</td>
+              <td class="up">+0.70% (26 Nov)<br/><span style="font-size:0.76rem;">(+₹803.00)</span></td>
+              <td class="up">+₹3,168.00 (+2.84%)</td>
+              <td>10.47%</td>
+            </tr>
+            <tr>
+              <td>Precious Metals</td>
+              <td><strong>HDFCSILVER (Silver ETF)</strong></td>
+              <td>550</td>
+              <td>₹145.00</td>
+              <td>₹142.20</td>
+              <td>₹78,210.00</td>
+              <td class="up">+2.30% (26 Nov)<br/><span style="font-size:0.76rem;">(+₹1,760.00)</span></td>
+              <td class="down">₹-1,540.00 (-1.93%)</td>
+              <td>7.13%</td>
+            </tr>
+            <tr>
+              <td>Cash / Liquid</td>
+              <td><strong>NSE Overnight Liquid Sleeve</strong></td>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+              <td>₹15,250.00</td>
+              <td class="up">+0.02% (26 Nov)<br/><span style="font-size:0.76rem;">(+₹3.05)</span></td>
+              <td class="up">₹0.00 (0.00%)</td>
+              <td>1.39%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="source-bar">
+        *Model Note: Section 05 displays an illustrative ₹10,00,000 multi-asset model allocation for public demonstration; the live production engine integrates all personal broker holdings with real-time market, FX, and bullion feeds. Items marked with <code>*</code> await fresh Nov 26 AMFI NAV publication.
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <p><strong>The Indian Market Evening Brief (9:00 PM IST Edition)</strong> • Friday, November 27, 2026 • Equity/ETF closes as of Fri, Nov 20, 2026 (15:30 IST); equities as of Thu Nov 26 close; FX, crude, and commodities updated through Fri Nov 27 pre-market (US markets closed Thu for Thanksgiving). Informational research only—not SEBI-registered investment advice.</p>
+    </footer>
+  </div>
+</body>
+</html>
